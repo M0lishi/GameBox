@@ -1,5 +1,8 @@
 __pycache__/
+.vscode/
 *.pyc
 scores.json
 venv/
 .mypy_cache/
+build/
+dist/
