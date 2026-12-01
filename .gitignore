@@ -3,3 +3,5 @@ __pycache__/
 scores.json
 venv/
 .mypy_cache/
+build/
+dist/

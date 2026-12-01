@@ -1,8 +1,32 @@
 """Таблица рекордов: общая для всех игр, хранится в scores.json."""
 import json
 import os
+import sys
 
-SCORES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scores.json")
+def _data_dir():
+    """Куда писать scores.json.
+
+    Из исходников - рядом с проектом. В собранном приложении (PyInstaller) папка
+    с программой временная или недоступна для записи, поэтому используем
+    папку данных пользователя.
+    """
+    if not getattr(sys, "frozen", False):
+        return os.path.dirname(os.path.abspath(__file__))
+    if sys.platform == "win32":
+        base = os.environ.get("APPDATA") or os.path.expanduser("~")
+    else:
+        base = os.environ.get("XDG_DATA_HOME") or os.path.join(
+            os.path.expanduser("~"), ".local", "share"
+        )
+    folder = os.path.join(base, "GameBox")
+    try:
+        os.makedirs(folder, exist_ok=True)
+    except OSError:
+        return os.path.dirname(os.path.abspath(__file__))
+    return folder
+
+
+SCORES_FILE = os.path.join(_data_dir(), "scores.json")
 
 # Игры, где результат тем лучше, чем он МЕНЬШЕ (попытки, время реакции)
 LOWER_IS_BETTER = {"guess_number", "reaction"}
