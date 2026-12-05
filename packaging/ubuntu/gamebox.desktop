@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=GameBox
+Comment=Play a collection of mini-games
+Comment[ru]=Сборник мини-игр
+Exec=/usr/bin/gamebox
+Icon=applications-games
+Terminal=false
+Categories=Game;

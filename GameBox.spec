@@ -17,7 +17,7 @@ a = Analysis(
     hiddenimports=collect_submodules('games'),
     hookspath=[],
     runtime_hooks=[],
-    excludes=[],
+    excludes=["pkg_resources"],            # pygame can read bundled resources directly
     noarchive=False,
 )
 pyz = PYZ(a.pure)
